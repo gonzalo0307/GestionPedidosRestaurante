@@ -1,0 +1,132 @@
+<?xml version='1.0' encoding='utf-8'?>
+<map:Mapping xmlns:map="http://schemas.microsoft.com/ado/2009/11/mapping/cs" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx" xmlns:ssdl="http://schemas.microsoft.com/ado/2009/11/edm/ssdl" xmlns:csdl="http://schemas.microsoft.com/ado/2009/11/edm" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" Space="C-S">
+        <map:EntityContainerMapping StorageEntityContainer="PedidosModelEFStoreContainer" CdmEntityContainer="PedidosDBEntities">
+          <map:EntitySetMapping Name="Cliente">
+            <map:EntityTypeMapping TypeName="PedidosModelEF.Cliente">
+              <map:MappingFragment StoreEntitySet="Cliente">
+                <map:ScalarProperty Name="Dni" ColumnName="Dni"/>
+                <map:ScalarProperty Name="Nombre" ColumnName="Nombre"/>
+                <map:ScalarProperty Name="Telefono" ColumnName="Telefono"/>
+                <map:ScalarProperty Name="Correo" ColumnName="Correo"/>
+                <map:ScalarProperty Name="CreatedBy" ColumnName="CreatedBy"/>
+                <map:ScalarProperty Name="CreatedAt" ColumnName="CreatedAt"/>
+                <map:ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy"/>
+                <map:ScalarProperty Name="ModifiedAt" ColumnName="ModifiedAt"/>
+              </map:MappingFragment>
+            </map:EntityTypeMapping>
+          </map:EntitySetMapping>
+          <map:EntitySetMapping Name="Mesa">
+            <map:EntityTypeMapping TypeName="PedidosModelEF.Mesa">
+              <map:MappingFragment StoreEntitySet="Mesa">
+                <map:ScalarProperty Name="IdMesa" ColumnName="IdMesa"/>
+                <map:ScalarProperty Name="Numero" ColumnName="Numero"/>
+                <map:ScalarProperty Name="Capacidad" ColumnName="Capacidad"/>
+                <map:ScalarProperty Name="Estado" ColumnName="Estado"/>
+                <map:ScalarProperty Name="CreatedBy" ColumnName="CreatedBy"/>
+                <map:ScalarProperty Name="CreatedAt" ColumnName="CreatedAt"/>
+                <map:ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy"/>
+                <map:ScalarProperty Name="ModifiedAt" ColumnName="ModifiedAt"/>
+              </map:MappingFragment>
+            </map:EntityTypeMapping>
+          </map:EntitySetMapping>
+          <map:EntitySetMapping Name="Producto">
+            <map:EntityTypeMapping TypeName="PedidosModelEF.Producto">
+              <map:MappingFragment StoreEntitySet="Producto">
+                <map:ScalarProperty Name="IdProducto" ColumnName="IdProducto"/>
+                <map:ScalarProperty Name="Nombre" ColumnName="Nombre"/>
+                <map:ScalarProperty Name="Categoria" ColumnName="Categoria"/>
+                <map:ScalarProperty Name="TipoProducto" ColumnName="TipoProducto"/>
+                <map:ScalarProperty Name="Precio" ColumnName="Precio"/>
+                <map:ScalarProperty Name="Disponible" ColumnName="Disponible"/>
+                <map:ScalarProperty Name="Activo" ColumnName="Activo"/>
+                <map:ScalarProperty Name="CreatedBy" ColumnName="CreatedBy"/>
+                <map:ScalarProperty Name="CreatedAt" ColumnName="CreatedAt"/>
+                <map:ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy"/>
+                <map:ScalarProperty Name="ModifiedAt" ColumnName="ModifiedAt"/>
+              </map:MappingFragment>
+            </map:EntityTypeMapping>
+          </map:EntitySetMapping>
+          <map:EntitySetMapping Name="Plato">
+            <map:EntityTypeMapping TypeName="PedidosModelEF.Plato">
+              <map:MappingFragment StoreEntitySet="Plato">
+                <map:ScalarProperty Name="IdProducto" ColumnName="IdProducto"/>
+                <map:ScalarProperty Name="TipoPlato" ColumnName="TipoPlato"/>
+                <map:ScalarProperty Name="PreparacionMin" ColumnName="PreparacionMin"/>
+                <map:ScalarProperty Name="CreatedBy" ColumnName="CreatedBy"/>
+                <map:ScalarProperty Name="CreatedAt" ColumnName="CreatedAt"/>
+                <map:ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy"/>
+                <map:ScalarProperty Name="ModifiedAt" ColumnName="ModifiedAt"/>
+              </map:MappingFragment>
+            </map:EntityTypeMapping>
+          </map:EntitySetMapping>
+          <map:EntitySetMapping Name="Bebida">
+            <map:EntityTypeMapping TypeName="PedidosModelEF.Bebida">
+              <map:MappingFragment StoreEntitySet="Bebida">
+                <map:ScalarProperty Name="IdProducto" ColumnName="IdProducto"/>
+                <map:ScalarProperty Name="TipoBebida" ColumnName="TipoBebida"/>
+                <map:ScalarProperty Name="Presentacion" ColumnName="Presentacion"/>
+                <map:ScalarProperty Name="CreatedBy" ColumnName="CreatedBy"/>
+                <map:ScalarProperty Name="CreatedAt" ColumnName="CreatedAt"/>
+                <map:ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy"/>
+                <map:ScalarProperty Name="ModifiedAt" ColumnName="ModifiedAt"/>
+              </map:MappingFragment>
+            </map:EntityTypeMapping>
+          </map:EntitySetMapping>
+          <map:EntitySetMapping Name="Pedido">
+            <map:EntityTypeMapping TypeName="PedidosModelEF.Pedido">
+              <map:MappingFragment StoreEntitySet="Pedido">
+                <map:ScalarProperty Name="IdPedido" ColumnName="IdPedido"/>
+                <map:ScalarProperty Name="IdMesa" ColumnName="IdMesa"/>
+                <map:ScalarProperty Name="DniCliente" ColumnName="DniCliente"/>
+                <map:ScalarProperty Name="Fecha" ColumnName="Fecha"/>
+                <map:ScalarProperty Name="FechaEntrega" ColumnName="FechaEntrega"/>
+                <map:ScalarProperty Name="EstadoPedido" ColumnName="EstadoPedido"/>
+                <map:ScalarProperty Name="EstadoPago" ColumnName="EstadoPago"/>
+                <map:ScalarProperty Name="Subtotal" ColumnName="Subtotal"/>
+                <map:ScalarProperty Name="TasaImpuesto" ColumnName="TasaImpuesto"/>
+                <map:ScalarProperty Name="Impuesto" ColumnName="Impuesto"/>
+                <map:ScalarProperty Name="Descuento" ColumnName="Descuento"/>
+                <map:ScalarProperty Name="Total" ColumnName="Total"/>
+                <map:ScalarProperty Name="CreatedBy" ColumnName="CreatedBy"/>
+                <map:ScalarProperty Name="CreatedAt" ColumnName="CreatedAt"/>
+                <map:ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy"/>
+                <map:ScalarProperty Name="ModifiedAt" ColumnName="ModifiedAt"/>
+              </map:MappingFragment>
+            </map:EntityTypeMapping>
+          </map:EntitySetMapping>
+          <map:EntitySetMapping Name="Cobro">
+            <map:EntityTypeMapping TypeName="PedidosModelEF.Cobro">
+              <map:MappingFragment StoreEntitySet="Cobro">
+                <map:ScalarProperty Name="IdCobro" ColumnName="IdCobro"/>
+                <map:ScalarProperty Name="IdPedido" ColumnName="IdPedido"/>
+                <map:ScalarProperty Name="MetodoPago" ColumnName="MetodoPago"/>
+                <map:ScalarProperty Name="MontoRecibido" ColumnName="MontoRecibido"/>
+                <map:ScalarProperty Name="Cambio" ColumnName="Cambio"/>
+                <map:ScalarProperty Name="FechaPago" ColumnName="FechaPago"/>
+                <map:ScalarProperty Name="CreatedBy" ColumnName="CreatedBy"/>
+                <map:ScalarProperty Name="CreatedAt" ColumnName="CreatedAt"/>
+                <map:ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy"/>
+                <map:ScalarProperty Name="ModifiedAt" ColumnName="ModifiedAt"/>
+              </map:MappingFragment>
+            </map:EntityTypeMapping>
+          </map:EntitySetMapping>
+          <map:EntitySetMapping Name="DetallePedido">
+            <map:EntityTypeMapping TypeName="PedidosModelEF.DetallePedido">
+              <map:MappingFragment StoreEntitySet="DetallePedido">
+                <map:ScalarProperty Name="IdDetalle" ColumnName="IdDetalle"/>
+                <map:ScalarProperty Name="IdPedido" ColumnName="IdPedido"/>
+                <map:ScalarProperty Name="IdProducto" ColumnName="IdProducto"/>
+                <map:ScalarProperty Name="Cantidad" ColumnName="Cantidad"/>
+                <map:ScalarProperty Name="PrecioUnitario" ColumnName="PrecioUnitario"/>
+                <map:ScalarProperty Name="Subtotal" ColumnName="Subtotal"/>
+                <map:ScalarProperty Name="Activo" ColumnName="Activo"/>
+                <map:ScalarProperty Name="CreatedBy" ColumnName="CreatedBy"/>
+                <map:ScalarProperty Name="CreatedAt" ColumnName="CreatedAt"/>
+                <map:ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy"/>
+                <map:ScalarProperty Name="ModifiedAt" ColumnName="ModifiedAt"/>
+              </map:MappingFragment>
+            </map:EntityTypeMapping>
+          </map:EntitySetMapping>
+        </map:EntityContainerMapping>
+      </map:Mapping>
+    

@@ -1,0 +1,640 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx" xmlns:ssdl="http://schemas.microsoft.com/ado/2009/11/edm/ssdl" xmlns:csdl="http://schemas.microsoft.com/ado/2009/11/edm" xmlns:map="http://schemas.microsoft.com/ado/2009/11/mapping/cs" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" Version="3.0">
+  <edmx:Runtime>
+    <edmx:StorageModels>
+      <ssdl:Schema Namespace="PedidosModelEF.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self">
+        <ssdl:EntityType Name="Cliente">
+          <ssdl:Key>
+            <ssdl:PropertyRef Name="Dni"/>
+          </ssdl:Key>
+          <ssdl:Property Name="Dni" Type="char" Nullable="false" MaxLength="8"/>
+          <ssdl:Property Name="Nombre" Type="nvarchar" Nullable="false" MaxLength="100"/>
+          <ssdl:Property Name="Telefono" Type="varchar" Nullable="true" MaxLength="20"/>
+          <ssdl:Property Name="Correo" Type="nvarchar" Nullable="true" MaxLength="120"/>
+          <ssdl:Property Name="CreatedBy" Type="nvarchar" Nullable="false" MaxLength="100"/>
+          <ssdl:Property Name="CreatedAt" Type="datetime2" Nullable="false" Precision="0"/>
+          <ssdl:Property Name="ModifiedBy" Type="nvarchar" Nullable="true" MaxLength="100"/>
+          <ssdl:Property Name="ModifiedAt" Type="datetime2" Nullable="true" Precision="0"/>
+        </ssdl:EntityType>
+        <ssdl:EntityType Name="Mesa">
+          <ssdl:Key>
+            <ssdl:PropertyRef Name="IdMesa"/>
+          </ssdl:Key>
+          <ssdl:Property Name="IdMesa" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+          <ssdl:Property Name="Numero" Type="int" Nullable="false"/>
+          <ssdl:Property Name="Capacidad" Type="smallint" Nullable="false"/>
+          <ssdl:Property Name="Estado" Type="varchar" Nullable="false" MaxLength="12"/>
+          <ssdl:Property Name="CreatedBy" Type="nvarchar" Nullable="false" MaxLength="100"/>
+          <ssdl:Property Name="CreatedAt" Type="datetime2" Nullable="false" Precision="0"/>
+          <ssdl:Property Name="ModifiedBy" Type="nvarchar" Nullable="true" MaxLength="100"/>
+          <ssdl:Property Name="ModifiedAt" Type="datetime2" Nullable="true" Precision="0"/>
+        </ssdl:EntityType>
+        <ssdl:EntityType Name="Producto">
+          <ssdl:Key>
+            <ssdl:PropertyRef Name="IdProducto"/>
+          </ssdl:Key>
+          <ssdl:Property Name="IdProducto" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+          <ssdl:Property Name="Nombre" Type="nvarchar" Nullable="false" MaxLength="100"/>
+          <ssdl:Property Name="Categoria" Type="nvarchar" Nullable="false" MaxLength="50"/>
+          <ssdl:Property Name="TipoProducto" Type="char" Nullable="false" MaxLength="1"/>
+          <ssdl:Property Name="Precio" Type="decimal" Nullable="false" Precision="10" Scale="2"/>
+          <ssdl:Property Name="Disponible" Type="bit" Nullable="false"/>
+          <ssdl:Property Name="Activo" Type="bit" Nullable="false"/>
+          <ssdl:Property Name="CreatedBy" Type="nvarchar" Nullable="false" MaxLength="100"/>
+          <ssdl:Property Name="CreatedAt" Type="datetime2" Nullable="false" Precision="0"/>
+          <ssdl:Property Name="ModifiedBy" Type="nvarchar" Nullable="true" MaxLength="100"/>
+          <ssdl:Property Name="ModifiedAt" Type="datetime2" Nullable="true" Precision="0"/>
+        </ssdl:EntityType>
+        <ssdl:EntityType Name="Plato">
+          <ssdl:Key>
+            <ssdl:PropertyRef Name="IdProducto"/>
+          </ssdl:Key>
+          <ssdl:Property Name="IdProducto" Type="int" Nullable="false"/>
+          <ssdl:Property Name="TipoPlato" Type="nvarchar" Nullable="false" MaxLength="50"/>
+          <ssdl:Property Name="PreparacionMin" Type="smallint" Nullable="false"/>
+          <ssdl:Property Name="CreatedBy" Type="nvarchar" Nullable="false" MaxLength="100"/>
+          <ssdl:Property Name="CreatedAt" Type="datetime2" Nullable="false" Precision="0"/>
+          <ssdl:Property Name="ModifiedBy" Type="nvarchar" Nullable="true" MaxLength="100"/>
+          <ssdl:Property Name="ModifiedAt" Type="datetime2" Nullable="true" Precision="0"/>
+        </ssdl:EntityType>
+        <ssdl:EntityType Name="Bebida">
+          <ssdl:Key>
+            <ssdl:PropertyRef Name="IdProducto"/>
+          </ssdl:Key>
+          <ssdl:Property Name="IdProducto" Type="int" Nullable="false"/>
+          <ssdl:Property Name="TipoBebida" Type="nvarchar" Nullable="false" MaxLength="50"/>
+          <ssdl:Property Name="Presentacion" Type="nvarchar" Nullable="false" MaxLength="40"/>
+          <ssdl:Property Name="CreatedBy" Type="nvarchar" Nullable="false" MaxLength="100"/>
+          <ssdl:Property Name="CreatedAt" Type="datetime2" Nullable="false" Precision="0"/>
+          <ssdl:Property Name="ModifiedBy" Type="nvarchar" Nullable="true" MaxLength="100"/>
+          <ssdl:Property Name="ModifiedAt" Type="datetime2" Nullable="true" Precision="0"/>
+        </ssdl:EntityType>
+        <ssdl:EntityType Name="Pedido">
+          <ssdl:Key>
+            <ssdl:PropertyRef Name="IdPedido"/>
+          </ssdl:Key>
+          <ssdl:Property Name="IdPedido" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+          <ssdl:Property Name="IdMesa" Type="int" Nullable="false"/>
+          <ssdl:Property Name="DniCliente" Type="char" Nullable="true" MaxLength="8"/>
+          <ssdl:Property Name="Fecha" Type="datetime2" Nullable="false" Precision="0"/>
+          <ssdl:Property Name="FechaEntrega" Type="datetime2" Nullable="true" Precision="0"/>
+          <ssdl:Property Name="EstadoPedido" Type="varchar" Nullable="false" MaxLength="15"/>
+          <ssdl:Property Name="EstadoPago" Type="varchar" Nullable="false" MaxLength="12"/>
+          <ssdl:Property Name="Subtotal" Type="decimal" Nullable="false" Precision="12" Scale="2"/>
+          <ssdl:Property Name="TasaImpuesto" Type="decimal" Nullable="false" Precision="5" Scale="4"/>
+          <ssdl:Property Name="Impuesto" Type="decimal" Nullable="false" Precision="12" Scale="2"/>
+          <ssdl:Property Name="Descuento" Type="decimal" Nullable="false" Precision="12" Scale="2"/>
+          <ssdl:Property Name="Total" Type="decimal" Nullable="false" Precision="12" Scale="2"/>
+          <ssdl:Property Name="CreatedBy" Type="nvarchar" Nullable="false" MaxLength="100"/>
+          <ssdl:Property Name="CreatedAt" Type="datetime2" Nullable="false" Precision="0"/>
+          <ssdl:Property Name="ModifiedBy" Type="nvarchar" Nullable="true" MaxLength="100"/>
+          <ssdl:Property Name="ModifiedAt" Type="datetime2" Nullable="true" Precision="0"/>
+        </ssdl:EntityType>
+        <ssdl:EntityType Name="Cobro">
+          <ssdl:Key>
+            <ssdl:PropertyRef Name="IdCobro"/>
+          </ssdl:Key>
+          <ssdl:Property Name="IdCobro" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+          <ssdl:Property Name="IdPedido" Type="int" Nullable="false"/>
+          <ssdl:Property Name="MetodoPago" Type="varchar" Nullable="false" MaxLength="20"/>
+          <ssdl:Property Name="MontoRecibido" Type="decimal" Nullable="false" Precision="12" Scale="2"/>
+          <ssdl:Property Name="Cambio" Type="decimal" Nullable="false" Precision="12" Scale="2"/>
+          <ssdl:Property Name="FechaPago" Type="datetime2" Nullable="false" Precision="0"/>
+          <ssdl:Property Name="CreatedBy" Type="nvarchar" Nullable="false" MaxLength="100"/>
+          <ssdl:Property Name="CreatedAt" Type="datetime2" Nullable="false" Precision="0"/>
+          <ssdl:Property Name="ModifiedBy" Type="nvarchar" Nullable="true" MaxLength="100"/>
+          <ssdl:Property Name="ModifiedAt" Type="datetime2" Nullable="true" Precision="0"/>
+        </ssdl:EntityType>
+        <ssdl:EntityType Name="DetallePedido">
+          <ssdl:Key>
+            <ssdl:PropertyRef Name="IdDetalle"/>
+          </ssdl:Key>
+          <ssdl:Property Name="IdDetalle" Type="int" Nullable="false" StoreGeneratedPattern="Identity"/>
+          <ssdl:Property Name="IdPedido" Type="int" Nullable="false"/>
+          <ssdl:Property Name="IdProducto" Type="int" Nullable="false"/>
+          <ssdl:Property Name="Cantidad" Type="smallint" Nullable="false"/>
+          <ssdl:Property Name="PrecioUnitario" Type="decimal" Nullable="false" Precision="10" Scale="2"/>
+          <ssdl:Property Name="Subtotal" Type="decimal" Nullable="false" Precision="12" Scale="2"/>
+          <ssdl:Property Name="Activo" Type="bit" Nullable="false"/>
+          <ssdl:Property Name="CreatedBy" Type="nvarchar" Nullable="false" MaxLength="100"/>
+          <ssdl:Property Name="CreatedAt" Type="datetime2" Nullable="false" Precision="0"/>
+          <ssdl:Property Name="ModifiedBy" Type="nvarchar" Nullable="true" MaxLength="100"/>
+          <ssdl:Property Name="ModifiedAt" Type="datetime2" Nullable="true" Precision="0"/>
+        </ssdl:EntityType>
+        <ssdl:Association Name="FK_Plato_Producto">
+          <ssdl:End Role="Producto" Type="PedidosModelEF.Store.Producto" Multiplicity="1"/>
+          <ssdl:End Role="Plato" Type="PedidosModelEF.Store.Plato" Multiplicity="0..1"/>
+          <ssdl:ReferentialConstraint>
+            <ssdl:Principal Role="Producto">
+              <ssdl:PropertyRef Name="IdProducto"/>
+            </ssdl:Principal>
+            <ssdl:Dependent Role="Plato">
+              <ssdl:PropertyRef Name="IdProducto"/>
+            </ssdl:Dependent>
+          </ssdl:ReferentialConstraint>
+        </ssdl:Association>
+        <ssdl:Association Name="FK_Bebida_Producto">
+          <ssdl:End Role="Producto" Type="PedidosModelEF.Store.Producto" Multiplicity="1"/>
+          <ssdl:End Role="Bebida" Type="PedidosModelEF.Store.Bebida" Multiplicity="0..1"/>
+          <ssdl:ReferentialConstraint>
+            <ssdl:Principal Role="Producto">
+              <ssdl:PropertyRef Name="IdProducto"/>
+            </ssdl:Principal>
+            <ssdl:Dependent Role="Bebida">
+              <ssdl:PropertyRef Name="IdProducto"/>
+            </ssdl:Dependent>
+          </ssdl:ReferentialConstraint>
+        </ssdl:Association>
+        <ssdl:Association Name="FK_Pedido_Cliente">
+          <ssdl:End Role="Cliente" Type="PedidosModelEF.Store.Cliente" Multiplicity="0..1"/>
+          <ssdl:End Role="Pedido" Type="PedidosModelEF.Store.Pedido" Multiplicity="*"/>
+          <ssdl:ReferentialConstraint>
+            <ssdl:Principal Role="Cliente">
+              <ssdl:PropertyRef Name="Dni"/>
+            </ssdl:Principal>
+            <ssdl:Dependent Role="Pedido">
+              <ssdl:PropertyRef Name="DniCliente"/>
+            </ssdl:Dependent>
+          </ssdl:ReferentialConstraint>
+        </ssdl:Association>
+        <ssdl:Association Name="FK_Pedido_Mesa">
+          <ssdl:End Role="Mesa" Type="PedidosModelEF.Store.Mesa" Multiplicity="1"/>
+          <ssdl:End Role="Pedido" Type="PedidosModelEF.Store.Pedido" Multiplicity="*"/>
+          <ssdl:ReferentialConstraint>
+            <ssdl:Principal Role="Mesa">
+              <ssdl:PropertyRef Name="IdMesa"/>
+            </ssdl:Principal>
+            <ssdl:Dependent Role="Pedido">
+              <ssdl:PropertyRef Name="IdMesa"/>
+            </ssdl:Dependent>
+          </ssdl:ReferentialConstraint>
+        </ssdl:Association>
+        <ssdl:Association Name="FK_DetallePedido_Pedido">
+          <ssdl:End Role="Pedido" Type="PedidosModelEF.Store.Pedido" Multiplicity="1"/>
+          <ssdl:End Role="DetallePedido" Type="PedidosModelEF.Store.DetallePedido" Multiplicity="*"/>
+          <ssdl:ReferentialConstraint>
+            <ssdl:Principal Role="Pedido">
+              <ssdl:PropertyRef Name="IdPedido"/>
+            </ssdl:Principal>
+            <ssdl:Dependent Role="DetallePedido">
+              <ssdl:PropertyRef Name="IdPedido"/>
+            </ssdl:Dependent>
+          </ssdl:ReferentialConstraint>
+        </ssdl:Association>
+        <ssdl:Association Name="FK_DetallePedido_Producto">
+          <ssdl:End Role="Producto" Type="PedidosModelEF.Store.Producto" Multiplicity="1"/>
+          <ssdl:End Role="DetallePedido" Type="PedidosModelEF.Store.DetallePedido" Multiplicity="*"/>
+          <ssdl:ReferentialConstraint>
+            <ssdl:Principal Role="Producto">
+              <ssdl:PropertyRef Name="IdProducto"/>
+            </ssdl:Principal>
+            <ssdl:Dependent Role="DetallePedido">
+              <ssdl:PropertyRef Name="IdProducto"/>
+            </ssdl:Dependent>
+          </ssdl:ReferentialConstraint>
+        </ssdl:Association>
+        <ssdl:Association Name="FK_Cobro_Pedido">
+          <ssdl:End Role="Pedido" Type="PedidosModelEF.Store.Pedido" Multiplicity="1"/>
+          <ssdl:End Role="Cobro" Type="PedidosModelEF.Store.Cobro" Multiplicity="*"/>
+          <ssdl:ReferentialConstraint>
+            <ssdl:Principal Role="Pedido">
+              <ssdl:PropertyRef Name="IdPedido"/>
+            </ssdl:Principal>
+            <ssdl:Dependent Role="Cobro">
+              <ssdl:PropertyRef Name="IdPedido"/>
+            </ssdl:Dependent>
+          </ssdl:ReferentialConstraint>
+        </ssdl:Association>
+        <ssdl:EntityContainer Name="PedidosModelEFStoreContainer">
+          <ssdl:EntitySet Name="Cliente" EntityType="PedidosModelEF.Store.Cliente" Schema="dbo" store:Type="Tables"/>
+          <ssdl:EntitySet Name="Mesa" EntityType="PedidosModelEF.Store.Mesa" Schema="dbo" store:Type="Tables"/>
+          <ssdl:EntitySet Name="Producto" EntityType="PedidosModelEF.Store.Producto" Schema="dbo" store:Type="Tables"/>
+          <ssdl:EntitySet Name="Plato" EntityType="PedidosModelEF.Store.Plato" Schema="dbo" store:Type="Tables"/>
+          <ssdl:EntitySet Name="Bebida" EntityType="PedidosModelEF.Store.Bebida" Schema="dbo" store:Type="Tables"/>
+          <ssdl:EntitySet Name="Pedido" EntityType="PedidosModelEF.Store.Pedido" Schema="dbo" store:Type="Tables"/>
+          <ssdl:EntitySet Name="Cobro" EntityType="PedidosModelEF.Store.Cobro" Schema="dbo" store:Type="Tables"/>
+          <ssdl:EntitySet Name="DetallePedido" EntityType="PedidosModelEF.Store.DetallePedido" Schema="dbo" store:Type="Tables"/>
+          <ssdl:AssociationSet Name="FK_Plato_Producto" Association="PedidosModelEF.Store.FK_Plato_Producto">
+            <ssdl:End Role="Producto" EntitySet="Producto"/>
+            <ssdl:End Role="Plato" EntitySet="Plato"/>
+          </ssdl:AssociationSet>
+          <ssdl:AssociationSet Name="FK_Bebida_Producto" Association="PedidosModelEF.Store.FK_Bebida_Producto">
+            <ssdl:End Role="Producto" EntitySet="Producto"/>
+            <ssdl:End Role="Bebida" EntitySet="Bebida"/>
+          </ssdl:AssociationSet>
+          <ssdl:AssociationSet Name="FK_Pedido_Cliente" Association="PedidosModelEF.Store.FK_Pedido_Cliente">
+            <ssdl:End Role="Cliente" EntitySet="Cliente"/>
+            <ssdl:End Role="Pedido" EntitySet="Pedido"/>
+          </ssdl:AssociationSet>
+          <ssdl:AssociationSet Name="FK_Pedido_Mesa" Association="PedidosModelEF.Store.FK_Pedido_Mesa">
+            <ssdl:End Role="Mesa" EntitySet="Mesa"/>
+            <ssdl:End Role="Pedido" EntitySet="Pedido"/>
+          </ssdl:AssociationSet>
+          <ssdl:AssociationSet Name="FK_DetallePedido_Pedido" Association="PedidosModelEF.Store.FK_DetallePedido_Pedido">
+            <ssdl:End Role="Pedido" EntitySet="Pedido"/>
+            <ssdl:End Role="DetallePedido" EntitySet="DetallePedido"/>
+          </ssdl:AssociationSet>
+          <ssdl:AssociationSet Name="FK_DetallePedido_Producto" Association="PedidosModelEF.Store.FK_DetallePedido_Producto">
+            <ssdl:End Role="Producto" EntitySet="Producto"/>
+            <ssdl:End Role="DetallePedido" EntitySet="DetallePedido"/>
+          </ssdl:AssociationSet>
+          <ssdl:AssociationSet Name="FK_Cobro_Pedido" Association="PedidosModelEF.Store.FK_Cobro_Pedido">
+            <ssdl:End Role="Pedido" EntitySet="Pedido"/>
+            <ssdl:End Role="Cobro" EntitySet="Cobro"/>
+          </ssdl:AssociationSet>
+        </ssdl:EntityContainer>
+      </ssdl:Schema>
+    </edmx:StorageModels>
+    <edmx:ConceptualModels>
+      <csdl:Schema Namespace="PedidosModelEF" Alias="Self" annotation:UseStrongSpatialTypes="false">
+        <csdl:EntityType Name="Cliente">
+          <csdl:Key>
+            <csdl:PropertyRef Name="Dni"/>
+          </csdl:Key>
+          <csdl:Property Name="Dni" Type="String" Nullable="false" MaxLength="8" Unicode="false" FixedLength="true"/>
+          <csdl:Property Name="Nombre" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false"/>
+          <csdl:Property Name="Telefono" Type="String" Nullable="true" MaxLength="20" Unicode="false" FixedLength="false"/>
+          <csdl:Property Name="Correo" Type="String" Nullable="true" MaxLength="120" Unicode="true" FixedLength="false"/>
+          <csdl:Property Name="CreatedBy" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false"/>
+          <csdl:Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="0"/>
+          <csdl:Property Name="ModifiedBy" Type="String" Nullable="true" MaxLength="100" Unicode="true" FixedLength="false"/>
+          <csdl:Property Name="ModifiedAt" Type="DateTime" Nullable="true" Precision="0"/>
+        </csdl:EntityType>
+        <csdl:EntityType Name="Mesa">
+          <csdl:Key>
+            <csdl:PropertyRef Name="IdMesa"/>
+          </csdl:Key>
+          <csdl:Property Name="IdMesa" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity"/>
+          <csdl:Property Name="Numero" Type="Int32" Nullable="false"/>
+          <csdl:Property Name="Capacidad" Type="Int16" Nullable="false"/>
+          <csdl:Property Name="Estado" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false"/>
+          <csdl:Property Name="CreatedBy" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false"/>
+          <csdl:Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="0"/>
+          <csdl:Property Name="ModifiedBy" Type="String" Nullable="true" MaxLength="100" Unicode="true" FixedLength="false"/>
+          <csdl:Property Name="ModifiedAt" Type="DateTime" Nullable="true" Precision="0"/>
+        </csdl:EntityType>
+        <csdl:EntityType Name="Producto">
+          <csdl:Key>
+            <csdl:PropertyRef Name="IdProducto"/>
+          </csdl:Key>
+          <csdl:Property Name="IdProducto" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity"/>
+          <csdl:Property Name="Nombre" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false"/>
+          <csdl:Property Name="Categoria" Type="String" Nullable="false" MaxLength="50" Unicode="true" FixedLength="false"/>
+          <csdl:Property Name="TipoProducto" Type="String" Nullable="false" MaxLength="1" Unicode="false" FixedLength="true"/>
+          <csdl:Property Name="Precio" Type="Decimal" Nullable="false" Precision="10" Scale="2"/>
+          <csdl:Property Name="Disponible" Type="Boolean" Nullable="false"/>
+          <csdl:Property Name="Activo" Type="Boolean" Nullable="false"/>
+          <csdl:Property Name="CreatedBy" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false"/>
+          <csdl:Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="0"/>
+          <csdl:Property Name="ModifiedBy" Type="String" Nullable="true" MaxLength="100" Unicode="true" FixedLength="false"/>
+          <csdl:Property Name="ModifiedAt" Type="DateTime" Nullable="true" Precision="0"/>
+        </csdl:EntityType>
+        <csdl:EntityType Name="Plato">
+          <csdl:Key>
+            <csdl:PropertyRef Name="IdProducto"/>
+          </csdl:Key>
+          <csdl:Property Name="IdProducto" Type="Int32" Nullable="false"/>
+          <csdl:Property Name="TipoPlato" Type="String" Nullable="false" MaxLength="50" Unicode="true" FixedLength="false"/>
+          <csdl:Property Name="PreparacionMin" Type="Int16" Nullable="false"/>
+          <csdl:Property Name="CreatedBy" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false"/>
+          <csdl:Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="0"/>
+          <csdl:Property Name="ModifiedBy" Type="String" Nullable="true" MaxLength="100" Unicode="true" FixedLength="false"/>
+          <csdl:Property Name="ModifiedAt" Type="DateTime" Nullable="true" Precision="0"/>
+        </csdl:EntityType>
+        <csdl:EntityType Name="Bebida">
+          <csdl:Key>
+            <csdl:PropertyRef Name="IdProducto"/>
+          </csdl:Key>
+          <csdl:Property Name="IdProducto" Type="Int32" Nullable="false"/>
+          <csdl:Property Name="TipoBebida" Type="String" Nullable="false" MaxLength="50" Unicode="true" FixedLength="false"/>
+          <csdl:Property Name="Presentacion" Type="String" Nullable="false" MaxLength="40" Unicode="true" FixedLength="false"/>
+          <csdl:Property Name="CreatedBy" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false"/>
+          <csdl:Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="0"/>
+          <csdl:Property Name="ModifiedBy" Type="String" Nullable="true" MaxLength="100" Unicode="true" FixedLength="false"/>
+          <csdl:Property Name="ModifiedAt" Type="DateTime" Nullable="true" Precision="0"/>
+        </csdl:EntityType>
+        <csdl:EntityType Name="Pedido">
+          <csdl:Key>
+            <csdl:PropertyRef Name="IdPedido"/>
+          </csdl:Key>
+          <csdl:Property Name="IdPedido" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity"/>
+          <csdl:Property Name="IdMesa" Type="Int32" Nullable="false"/>
+          <csdl:Property Name="DniCliente" Type="String" Nullable="true" MaxLength="8" Unicode="false" FixedLength="true"/>
+          <csdl:Property Name="Fecha" Type="DateTime" Nullable="false" Precision="0"/>
+          <csdl:Property Name="FechaEntrega" Type="DateTime" Nullable="true" Precision="0"/>
+          <csdl:Property Name="EstadoPedido" Type="String" Nullable="false" MaxLength="15" Unicode="false" FixedLength="false"/>
+          <csdl:Property Name="EstadoPago" Type="String" Nullable="false" MaxLength="12" Unicode="false" FixedLength="false"/>
+          <csdl:Property Name="Subtotal" Type="Decimal" Nullable="false" Precision="12" Scale="2"/>
+          <csdl:Property Name="TasaImpuesto" Type="Decimal" Nullable="false" Precision="5" Scale="4"/>
+          <csdl:Property Name="Impuesto" Type="Decimal" Nullable="false" Precision="12" Scale="2"/>
+          <csdl:Property Name="Descuento" Type="Decimal" Nullable="false" Precision="12" Scale="2"/>
+          <csdl:Property Name="Total" Type="Decimal" Nullable="false" Precision="12" Scale="2"/>
+          <csdl:Property Name="CreatedBy" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false"/>
+          <csdl:Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="0"/>
+          <csdl:Property Name="ModifiedBy" Type="String" Nullable="true" MaxLength="100" Unicode="true" FixedLength="false"/>
+          <csdl:Property Name="ModifiedAt" Type="DateTime" Nullable="true" Precision="0"/>
+        </csdl:EntityType>
+        <csdl:EntityType Name="Cobro">
+          <csdl:Key>
+            <csdl:PropertyRef Name="IdCobro"/>
+          </csdl:Key>
+          <csdl:Property Name="IdCobro" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity"/>
+          <csdl:Property Name="IdPedido" Type="Int32" Nullable="false"/>
+          <csdl:Property Name="MetodoPago" Type="String" Nullable="false" MaxLength="20" Unicode="false" FixedLength="false"/>
+          <csdl:Property Name="MontoRecibido" Type="Decimal" Nullable="false" Precision="12" Scale="2"/>
+          <csdl:Property Name="Cambio" Type="Decimal" Nullable="false" Precision="12" Scale="2"/>
+          <csdl:Property Name="FechaPago" Type="DateTime" Nullable="false" Precision="0"/>
+          <csdl:Property Name="CreatedBy" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false"/>
+          <csdl:Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="0"/>
+          <csdl:Property Name="ModifiedBy" Type="String" Nullable="true" MaxLength="100" Unicode="true" FixedLength="false"/>
+          <csdl:Property Name="ModifiedAt" Type="DateTime" Nullable="true" Precision="0"/>
+        </csdl:EntityType>
+        <csdl:EntityType Name="DetallePedido">
+          <csdl:Key>
+            <csdl:PropertyRef Name="IdDetalle"/>
+          </csdl:Key>
+          <csdl:Property Name="IdDetalle" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity"/>
+          <csdl:Property Name="IdPedido" Type="Int32" Nullable="false"/>
+          <csdl:Property Name="IdProducto" Type="Int32" Nullable="false"/>
+          <csdl:Property Name="Cantidad" Type="Int16" Nullable="false"/>
+          <csdl:Property Name="PrecioUnitario" Type="Decimal" Nullable="false" Precision="10" Scale="2"/>
+          <csdl:Property Name="Subtotal" Type="Decimal" Nullable="false" Precision="12" Scale="2"/>
+          <csdl:Property Name="Activo" Type="Boolean" Nullable="false"/>
+          <csdl:Property Name="CreatedBy" Type="String" Nullable="false" MaxLength="100" Unicode="true" FixedLength="false"/>
+          <csdl:Property Name="CreatedAt" Type="DateTime" Nullable="false" Precision="0"/>
+          <csdl:Property Name="ModifiedBy" Type="String" Nullable="true" MaxLength="100" Unicode="true" FixedLength="false"/>
+          <csdl:Property Name="ModifiedAt" Type="DateTime" Nullable="true" Precision="0"/>
+        </csdl:EntityType>
+        <csdl:Association Name="FK_Plato_Producto">
+          <csdl:End Role="Producto" Type="PedidosModelEF.Producto" Multiplicity="1"/>
+          <csdl:End Role="Plato" Type="PedidosModelEF.Plato" Multiplicity="0..1"/>
+          <csdl:ReferentialConstraint>
+            <csdl:Principal Role="Producto">
+              <csdl:PropertyRef Name="IdProducto"/>
+            </csdl:Principal>
+            <csdl:Dependent Role="Plato">
+              <csdl:PropertyRef Name="IdProducto"/>
+            </csdl:Dependent>
+          </csdl:ReferentialConstraint>
+        </csdl:Association>
+        <csdl:Association Name="FK_Bebida_Producto">
+          <csdl:End Role="Producto" Type="PedidosModelEF.Producto" Multiplicity="1"/>
+          <csdl:End Role="Bebida" Type="PedidosModelEF.Bebida" Multiplicity="0..1"/>
+          <csdl:ReferentialConstraint>
+            <csdl:Principal Role="Producto">
+              <csdl:PropertyRef Name="IdProducto"/>
+            </csdl:Principal>
+            <csdl:Dependent Role="Bebida">
+              <csdl:PropertyRef Name="IdProducto"/>
+            </csdl:Dependent>
+          </csdl:ReferentialConstraint>
+        </csdl:Association>
+        <csdl:Association Name="FK_Pedido_Cliente">
+          <csdl:End Role="Cliente" Type="PedidosModelEF.Cliente" Multiplicity="0..1"/>
+          <csdl:End Role="Pedido" Type="PedidosModelEF.Pedido" Multiplicity="*"/>
+          <csdl:ReferentialConstraint>
+            <csdl:Principal Role="Cliente">
+              <csdl:PropertyRef Name="Dni"/>
+            </csdl:Principal>
+            <csdl:Dependent Role="Pedido">
+              <csdl:PropertyRef Name="DniCliente"/>
+            </csdl:Dependent>
+          </csdl:ReferentialConstraint>
+        </csdl:Association>
+        <csdl:Association Name="FK_Pedido_Mesa">
+          <csdl:End Role="Mesa" Type="PedidosModelEF.Mesa" Multiplicity="1"/>
+          <csdl:End Role="Pedido" Type="PedidosModelEF.Pedido" Multiplicity="*"/>
+          <csdl:ReferentialConstraint>
+            <csdl:Principal Role="Mesa">
+              <csdl:PropertyRef Name="IdMesa"/>
+            </csdl:Principal>
+            <csdl:Dependent Role="Pedido">
+              <csdl:PropertyRef Name="IdMesa"/>
+            </csdl:Dependent>
+          </csdl:ReferentialConstraint>
+        </csdl:Association>
+        <csdl:Association Name="FK_DetallePedido_Pedido">
+          <csdl:End Role="Pedido" Type="PedidosModelEF.Pedido" Multiplicity="1"/>
+          <csdl:End Role="DetallePedido" Type="PedidosModelEF.DetallePedido" Multiplicity="*"/>
+          <csdl:ReferentialConstraint>
+            <csdl:Principal Role="Pedido">
+              <csdl:PropertyRef Name="IdPedido"/>
+            </csdl:Principal>
+            <csdl:Dependent Role="DetallePedido">
+              <csdl:PropertyRef Name="IdPedido"/>
+            </csdl:Dependent>
+          </csdl:ReferentialConstraint>
+        </csdl:Association>
+        <csdl:Association Name="FK_DetallePedido_Producto">
+          <csdl:End Role="Producto" Type="PedidosModelEF.Producto" Multiplicity="1"/>
+          <csdl:End Role="DetallePedido" Type="PedidosModelEF.DetallePedido" Multiplicity="*"/>
+          <csdl:ReferentialConstraint>
+            <csdl:Principal Role="Producto">
+              <csdl:PropertyRef Name="IdProducto"/>
+            </csdl:Principal>
+            <csdl:Dependent Role="DetallePedido">
+              <csdl:PropertyRef Name="IdProducto"/>
+            </csdl:Dependent>
+          </csdl:ReferentialConstraint>
+        </csdl:Association>
+        <csdl:Association Name="FK_Cobro_Pedido">
+          <csdl:End Role="Pedido" Type="PedidosModelEF.Pedido" Multiplicity="1"/>
+          <csdl:End Role="Cobro" Type="PedidosModelEF.Cobro" Multiplicity="*"/>
+          <csdl:ReferentialConstraint>
+            <csdl:Principal Role="Pedido">
+              <csdl:PropertyRef Name="IdPedido"/>
+            </csdl:Principal>
+            <csdl:Dependent Role="Cobro">
+              <csdl:PropertyRef Name="IdPedido"/>
+            </csdl:Dependent>
+          </csdl:ReferentialConstraint>
+        </csdl:Association>
+        <csdl:EntityContainer Name="PedidosDBEntities">
+          <csdl:EntitySet Name="Cliente" EntityType="PedidosModelEF.Cliente"/>
+          <csdl:EntitySet Name="Mesa" EntityType="PedidosModelEF.Mesa"/>
+          <csdl:EntitySet Name="Producto" EntityType="PedidosModelEF.Producto"/>
+          <csdl:EntitySet Name="Plato" EntityType="PedidosModelEF.Plato"/>
+          <csdl:EntitySet Name="Bebida" EntityType="PedidosModelEF.Bebida"/>
+          <csdl:EntitySet Name="Pedido" EntityType="PedidosModelEF.Pedido"/>
+          <csdl:EntitySet Name="Cobro" EntityType="PedidosModelEF.Cobro"/>
+          <csdl:EntitySet Name="DetallePedido" EntityType="PedidosModelEF.DetallePedido"/>
+          <csdl:AssociationSet Name="FK_Plato_Producto" Association="PedidosModelEF.FK_Plato_Producto">
+            <csdl:End Role="Producto" EntitySet="Producto"/>
+            <csdl:End Role="Plato" EntitySet="Plato"/>
+          </csdl:AssociationSet>
+          <csdl:AssociationSet Name="FK_Bebida_Producto" Association="PedidosModelEF.FK_Bebida_Producto">
+            <csdl:End Role="Producto" EntitySet="Producto"/>
+            <csdl:End Role="Bebida" EntitySet="Bebida"/>
+          </csdl:AssociationSet>
+          <csdl:AssociationSet Name="FK_Pedido_Cliente" Association="PedidosModelEF.FK_Pedido_Cliente">
+            <csdl:End Role="Cliente" EntitySet="Cliente"/>
+            <csdl:End Role="Pedido" EntitySet="Pedido"/>
+          </csdl:AssociationSet>
+          <csdl:AssociationSet Name="FK_Pedido_Mesa" Association="PedidosModelEF.FK_Pedido_Mesa">
+            <csdl:End Role="Mesa" EntitySet="Mesa"/>
+            <csdl:End Role="Pedido" EntitySet="Pedido"/>
+          </csdl:AssociationSet>
+          <csdl:AssociationSet Name="FK_DetallePedido_Pedido" Association="PedidosModelEF.FK_DetallePedido_Pedido">
+            <csdl:End Role="Pedido" EntitySet="Pedido"/>
+            <csdl:End Role="DetallePedido" EntitySet="DetallePedido"/>
+          </csdl:AssociationSet>
+          <csdl:AssociationSet Name="FK_DetallePedido_Producto" Association="PedidosModelEF.FK_DetallePedido_Producto">
+            <csdl:End Role="Producto" EntitySet="Producto"/>
+            <csdl:End Role="DetallePedido" EntitySet="DetallePedido"/>
+          </csdl:AssociationSet>
+          <csdl:AssociationSet Name="FK_Cobro_Pedido" Association="PedidosModelEF.FK_Cobro_Pedido">
+            <csdl:End Role="Pedido" EntitySet="Pedido"/>
+            <csdl:End Role="Cobro" EntitySet="Cobro"/>
+          </csdl:AssociationSet>
+        </csdl:EntityContainer>
+      </csdl:Schema>
+    </edmx:ConceptualModels>
+    <edmx:Mappings>
+      <map:Mapping Space="C-S">
+        <map:EntityContainerMapping StorageEntityContainer="PedidosModelEFStoreContainer" CdmEntityContainer="PedidosDBEntities">
+          <map:EntitySetMapping Name="Cliente">
+            <map:EntityTypeMapping TypeName="PedidosModelEF.Cliente">
+              <map:MappingFragment StoreEntitySet="Cliente">
+                <map:ScalarProperty Name="Dni" ColumnName="Dni"/>
+                <map:ScalarProperty Name="Nombre" ColumnName="Nombre"/>
+                <map:ScalarProperty Name="Telefono" ColumnName="Telefono"/>
+                <map:ScalarProperty Name="Correo" ColumnName="Correo"/>
+                <map:ScalarProperty Name="CreatedBy" ColumnName="CreatedBy"/>
+                <map:ScalarProperty Name="CreatedAt" ColumnName="CreatedAt"/>
+                <map:ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy"/>
+                <map:ScalarProperty Name="ModifiedAt" ColumnName="ModifiedAt"/>
+              </map:MappingFragment>
+            </map:EntityTypeMapping>
+          </map:EntitySetMapping>
+          <map:EntitySetMapping Name="Mesa">
+            <map:EntityTypeMapping TypeName="PedidosModelEF.Mesa">
+              <map:MappingFragment StoreEntitySet="Mesa">
+                <map:ScalarProperty Name="IdMesa" ColumnName="IdMesa"/>
+                <map:ScalarProperty Name="Numero" ColumnName="Numero"/>
+                <map:ScalarProperty Name="Capacidad" ColumnName="Capacidad"/>
+                <map:ScalarProperty Name="Estado" ColumnName="Estado"/>
+                <map:ScalarProperty Name="CreatedBy" ColumnName="CreatedBy"/>
+                <map:ScalarProperty Name="CreatedAt" ColumnName="CreatedAt"/>
+                <map:ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy"/>
+                <map:ScalarProperty Name="ModifiedAt" ColumnName="ModifiedAt"/>
+              </map:MappingFragment>
+            </map:EntityTypeMapping>
+          </map:EntitySetMapping>
+          <map:EntitySetMapping Name="Producto">
+            <map:EntityTypeMapping TypeName="PedidosModelEF.Producto">
+              <map:MappingFragment StoreEntitySet="Producto">
+                <map:ScalarProperty Name="IdProducto" ColumnName="IdProducto"/>
+                <map:ScalarProperty Name="Nombre" ColumnName="Nombre"/>
+                <map:ScalarProperty Name="Categoria" ColumnName="Categoria"/>
+                <map:ScalarProperty Name="TipoProducto" ColumnName="TipoProducto"/>
+                <map:ScalarProperty Name="Precio" ColumnName="Precio"/>
+                <map:ScalarProperty Name="Disponible" ColumnName="Disponible"/>
+                <map:ScalarProperty Name="Activo" ColumnName="Activo"/>
+                <map:ScalarProperty Name="CreatedBy" ColumnName="CreatedBy"/>
+                <map:ScalarProperty Name="CreatedAt" ColumnName="CreatedAt"/>
+                <map:ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy"/>
+                <map:ScalarProperty Name="ModifiedAt" ColumnName="ModifiedAt"/>
+              </map:MappingFragment>
+            </map:EntityTypeMapping>
+          </map:EntitySetMapping>
+          <map:EntitySetMapping Name="Plato">
+            <map:EntityTypeMapping TypeName="PedidosModelEF.Plato">
+              <map:MappingFragment StoreEntitySet="Plato">
+                <map:ScalarProperty Name="IdProducto" ColumnName="IdProducto"/>
+                <map:ScalarProperty Name="TipoPlato" ColumnName="TipoPlato"/>
+                <map:ScalarProperty Name="PreparacionMin" ColumnName="PreparacionMin"/>
+                <map:ScalarProperty Name="CreatedBy" ColumnName="CreatedBy"/>
+                <map:ScalarProperty Name="CreatedAt" ColumnName="CreatedAt"/>
+                <map:ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy"/>
+                <map:ScalarProperty Name="ModifiedAt" ColumnName="ModifiedAt"/>
+              </map:MappingFragment>
+            </map:EntityTypeMapping>
+          </map:EntitySetMapping>
+          <map:EntitySetMapping Name="Bebida">
+            <map:EntityTypeMapping TypeName="PedidosModelEF.Bebida">
+              <map:MappingFragment StoreEntitySet="Bebida">
+                <map:ScalarProperty Name="IdProducto" ColumnName="IdProducto"/>
+                <map:ScalarProperty Name="TipoBebida" ColumnName="TipoBebida"/>
+                <map:ScalarProperty Name="Presentacion" ColumnName="Presentacion"/>
+                <map:ScalarProperty Name="CreatedBy" ColumnName="CreatedBy"/>
+                <map:ScalarProperty Name="CreatedAt" ColumnName="CreatedAt"/>
+                <map:ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy"/>
+                <map:ScalarProperty Name="ModifiedAt" ColumnName="ModifiedAt"/>
+              </map:MappingFragment>
+            </map:EntityTypeMapping>
+          </map:EntitySetMapping>
+          <map:EntitySetMapping Name="Pedido">
+            <map:EntityTypeMapping TypeName="PedidosModelEF.Pedido">
+              <map:MappingFragment StoreEntitySet="Pedido">
+                <map:ScalarProperty Name="IdPedido" ColumnName="IdPedido"/>
+                <map:ScalarProperty Name="IdMesa" ColumnName="IdMesa"/>
+                <map:ScalarProperty Name="DniCliente" ColumnName="DniCliente"/>
+                <map:ScalarProperty Name="Fecha" ColumnName="Fecha"/>
+                <map:ScalarProperty Name="FechaEntrega" ColumnName="FechaEntrega"/>
+                <map:ScalarProperty Name="EstadoPedido" ColumnName="EstadoPedido"/>
+                <map:ScalarProperty Name="EstadoPago" ColumnName="EstadoPago"/>
+                <map:ScalarProperty Name="Subtotal" ColumnName="Subtotal"/>
+                <map:ScalarProperty Name="TasaImpuesto" ColumnName="TasaImpuesto"/>
+                <map:ScalarProperty Name="Impuesto" ColumnName="Impuesto"/>
+                <map:ScalarProperty Name="Descuento" ColumnName="Descuento"/>
+                <map:ScalarProperty Name="Total" ColumnName="Total"/>
+                <map:ScalarProperty Name="CreatedBy" ColumnName="CreatedBy"/>
+                <map:ScalarProperty Name="CreatedAt" ColumnName="CreatedAt"/>
+                <map:ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy"/>
+                <map:ScalarProperty Name="ModifiedAt" ColumnName="ModifiedAt"/>
+              </map:MappingFragment>
+            </map:EntityTypeMapping>
+          </map:EntitySetMapping>
+          <map:EntitySetMapping Name="Cobro">
+            <map:EntityTypeMapping TypeName="PedidosModelEF.Cobro">
+              <map:MappingFragment StoreEntitySet="Cobro">
+                <map:ScalarProperty Name="IdCobro" ColumnName="IdCobro"/>
+                <map:ScalarProperty Name="IdPedido" ColumnName="IdPedido"/>
+                <map:ScalarProperty Name="MetodoPago" ColumnName="MetodoPago"/>
+                <map:ScalarProperty Name="MontoRecibido" ColumnName="MontoRecibido"/>
+                <map:ScalarProperty Name="Cambio" ColumnName="Cambio"/>
+                <map:ScalarProperty Name="FechaPago" ColumnName="FechaPago"/>
+                <map:ScalarProperty Name="CreatedBy" ColumnName="CreatedBy"/>
+                <map:ScalarProperty Name="CreatedAt" ColumnName="CreatedAt"/>
+                <map:ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy"/>
+                <map:ScalarProperty Name="ModifiedAt" ColumnName="ModifiedAt"/>
+              </map:MappingFragment>
+            </map:EntityTypeMapping>
+          </map:EntitySetMapping>
+          <map:EntitySetMapping Name="DetallePedido">
+            <map:EntityTypeMapping TypeName="PedidosModelEF.DetallePedido">
+              <map:MappingFragment StoreEntitySet="DetallePedido">
+                <map:ScalarProperty Name="IdDetalle" ColumnName="IdDetalle"/>
+                <map:ScalarProperty Name="IdPedido" ColumnName="IdPedido"/>
+                <map:ScalarProperty Name="IdProducto" ColumnName="IdProducto"/>
+                <map:ScalarProperty Name="Cantidad" ColumnName="Cantidad"/>
+                <map:ScalarProperty Name="PrecioUnitario" ColumnName="PrecioUnitario"/>
+                <map:ScalarProperty Name="Subtotal" ColumnName="Subtotal"/>
+                <map:ScalarProperty Name="Activo" ColumnName="Activo"/>
+                <map:ScalarProperty Name="CreatedBy" ColumnName="CreatedBy"/>
+                <map:ScalarProperty Name="CreatedAt" ColumnName="CreatedAt"/>
+                <map:ScalarProperty Name="ModifiedBy" ColumnName="ModifiedBy"/>
+                <map:ScalarProperty Name="ModifiedAt" ColumnName="ModifiedAt"/>
+              </map:MappingFragment>
+            </map:EntityTypeMapping>
+          </map:EntitySetMapping>
+        </map:EntityContainerMapping>
+      </map:Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <edmx:Designer>
+    <edmx:Connection>
+      <edmx:DesignerInfoPropertySet>
+        <edmx:DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly"/>
+      </edmx:DesignerInfoPropertySet>
+    </edmx:Connection>
+    <edmx:Options>
+      <edmx:DesignerInfoPropertySet>
+        <edmx:DesignerProperty Name="ValidateOnBuild" Value="true"/>
+        <edmx:DesignerProperty Name="EnablePluralization" Value="false"/>
+        <edmx:DesignerProperty Name="IncludeForeignKeysInModel" Value="true"/>
+        <edmx:DesignerProperty Name="CodeGenerationStrategy" Value="None"/>
+      </edmx:DesignerInfoPropertySet>
+    </edmx:Options>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<edmx:Edmx xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx" Version="3.0">
+  <edmx:Designer>
+    <edmx:Diagrams>
+      <edmx:Diagram DiagramId="eaefdbb3-0ccc-4752-8101-3e7a70f3af9d" Name="PedidosModelEF">
+        <edmx:EntityTypeShape EntityType="PedidosModelEF.Cliente" Width="2.3" PointX="0.5" PointY="0.5" IsExpanded="true"/>
+        <edmx:EntityTypeShape EntityType="PedidosModelEF.Mesa" Width="2.3" PointX="4" PointY="0.5" IsExpanded="true"/>
+        <edmx:EntityTypeShape EntityType="PedidosModelEF.Producto" Width="2.3" PointX="8" PointY="0.5" IsExpanded="true"/>
+        <edmx:EntityTypeShape EntityType="PedidosModelEF.Plato" Width="2.3" PointX="7" PointY="4" IsExpanded="true"/>
+        <edmx:EntityTypeShape EntityType="PedidosModelEF.Bebida" Width="2.3" PointX="10" PointY="4" IsExpanded="true"/>
+        <edmx:EntityTypeShape EntityType="PedidosModelEF.Cobro" Width="2.3" PointX="1" PointY="4" IsExpanded="true"/>
+        <edmx:EntityTypeShape EntityType="PedidosModelEF.Pedido" Width="2.3" PointX="4" PointY="8" IsExpanded="true"/>
+        <edmx:EntityTypeShape EntityType="PedidosModelEF.DetallePedido" Width="2.3" PointX="8" PointY="8" IsExpanded="true"/>
+        <edmx:AssociationConnector Association="PedidosModelEF.FK_Plato_Producto"/>
+        <edmx:AssociationConnector Association="PedidosModelEF.FK_Bebida_Producto"/>
+        <edmx:AssociationConnector Association="PedidosModelEF.FK_Cobro_Pedido"/>
+        <edmx:AssociationConnector Association="PedidosModelEF.FK_Pedido_Cliente"/>
+        <edmx:AssociationConnector Association="PedidosModelEF.FK_Pedido_Mesa"/>
+        <edmx:AssociationConnector Association="PedidosModelEF.FK_DetallePedido_Pedido"/>
+        <edmx:AssociationConnector Association="PedidosModelEF.FK_DetallePedido_Producto"/>
+      </edmx:Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
